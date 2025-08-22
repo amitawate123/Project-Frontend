@@ -1,0 +1,51 @@
+ //  How to run the code 
+
+--> Frontend:
+* Run the my-project file with - npm run dev (open in integrated terminal) (http://localhost:5173)
+* Run the frontend file with - npm run dev
+
+--> Backend(Server):
+* Run the server file with - npm run server (http://localhost:3000)
+
+-->Now check the api endpoints in Postman
+
+
+Authentication APIs
+
+API for testing - http://localhost:3000 (Backend)
+
+1. Send OTP
+
+Method: POST
+Endpoint : /auth/admin/sendOtp  (http://localhost:3000/auth/admin/sendOtp)
+Body : 
+     {
+       "contactNumber": "7710957578"
+     }
+
+2. Verify OTP
+
+Method: POST
+Endpoint: /auth/admin/verifyOtp  (http://localhost:3000/auth/admin/verifyOtp)
+Body :
+     {
+       "contactNumber": "7710957578",
+       "otp": "7710"
+     }
+
+User Management APIs
+
+1. Get All Users
+Method: GET
+Endpoint: /users    (http://localhost:3000/users)
+Headers:
+        Authorization: Bearer {token}
+        Accept: application/json
+
+2. Get User by ID
+Method: GET
+Endpoint: /users/{userId}
+Headers:
+        Authorization: Bearer {token}
+        Accept: application/json
+

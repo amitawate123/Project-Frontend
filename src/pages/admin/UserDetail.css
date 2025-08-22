@@ -1,0 +1,404 @@
+/* Modern Design System */
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --primary-light: #818cf8;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  --gradient-success: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  --radius-sm: 0.375rem;
+  --radius: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Styles */
+.user-detail-container {
+  min-height: 100vh;
+  background: var(--background);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.user-detail-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40vh;
+  background: var(--gradient-primary);
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+  opacity: 0.1;
+  z-index: 0;
+}
+
+/* Loading State */
+.user-detail-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.user-detail-loading .MuiCircularProgress-root {
+  color: var(--primary);
+  filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.3));
+}
+
+/* Main Card */
+.user-detail-card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  z-index: 1;
+  transition: var(--transition);
+  border: 1px solid rgba(99, 102, 241, 0.1);
+}
+
+.user-detail-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* Header Section */
+.user-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.user-detail-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(99, 102, 241, 0.03), transparent);
+  z-index: 0;
+}
+
+/* Avatar */
+.user-detail-avatar {
+  width: 120px !important;
+  height: 120px !important;
+  font-size: 3rem !important;
+  background: var(--gradient-primary) !important;
+  box-shadow: 
+    0 0 0 4px var(--surface),
+    0 0 0 8px rgba(99, 102, 241, 0.1),
+    0 10px 15px -3px rgba(99, 102, 241, 0.2) !important;
+  border: none !important;
+  position: relative;
+  z-index: 1;
+  transition: var(--transition);
+}
+
+.user-detail-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 
+    0 0 0 4px var(--surface),
+    0 0 0 8px rgba(99, 102, 241, 0.2),
+    0 20px 25px -5px rgba(99, 102, 241, 0.3) !important;
+}
+
+/* Name and ID */
+.user-detail-name {
+  font-size: 2.5rem !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 0.5rem !important;
+  background: var(--gradient-primary) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  position: relative;
+  z-index: 1;
+}
+
+.user-detail-id {
+  display: inline-block !important;
+  padding: 0.5rem 1rem !important;
+  background: rgba(99, 102, 241, 0.1) !important;
+  color: var(--primary) !important;
+  border-radius: var(--radius) !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  transition: var(--transition);
+  position: relative;
+  z-index: 1;
+}
+
+.user-detail-id:hover {
+  background: rgba(99, 102, 241, 0.15) !important;
+  transform: translateY(-2px);
+}
+
+/* Divider */
+.user-detail-divider {
+  margin: 3rem 0 !important;
+  height: 1px !important;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(99, 102, 241, 0.2),
+    transparent
+  ) !important;
+  border: none !important;
+}
+
+/* Info Cards */
+.user-detail-info-card {
+  background: var(--surface) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: 2rem !important;
+  margin-bottom: 1.5rem !important;
+  box-shadow: var(--shadow) !important;
+  transition: var(--transition) !important;
+  border: 1px solid rgba(99, 102, 241, 0.1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.user-detail-info-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.user-detail-info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.user-detail-info-card:hover::before {
+  opacity: 1;
+}
+
+.user-detail-info-card.contact { border-top-color: var(--primary) !important; }
+.user-detail-info-card.department { border-top-color: var(--success) !important; }
+.user-detail-info-card.location { border-top-color: var(--warning) !important; }
+.user-detail-info-card.salary { border-top-color: var(--danger) !important; }
+
+/* Section Titles */
+.user-detail-section-title {
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 1.5rem !important;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-detail-section-title::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 1.5rem;
+  background: var(--gradient-primary);
+  border-radius: var(--radius);
+}
+
+.user-detail-section-title.department::before { background: var(--gradient-success) !important; }
+.user-detail-section-title.location::before { background: var(--gradient-warning) !important; }
+.user-detail-section-title.salary::before { background: var(--gradient-danger) !important; }
+
+/* Back Button */
+.user-detail-back-button {
+  margin-bottom: 2rem !important;
+  padding: 0.75rem 1.5rem !important;
+  background: var(--gradient-primary) !important;
+  color: white !important;
+  border-radius: var(--radius) !important;
+  font-weight: 600 !important;
+  box-shadow: var(--shadow) !important;
+  transition: var(--transition) !important;
+  border: none !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.user-detail-back-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: translateX(-100%);
+  transition: 0.6s;
+}
+
+.user-detail-back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.user-detail-back-button:hover::before {
+  transform: translateX(100%);
+}
+
+/* Salary Display */
+.user-detail-salary {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  display: inline-block !important;
+  padding: 0.5rem 1rem !important;
+  background: rgba(99, 102, 241, 0.1) !important;
+  border-radius: var(--radius) !important;
+  transition: var(--transition);
+}
+
+.user-detail-salary:hover {
+  background: rgba(99, 102, 241, 0.15) !important;
+  transform: translateY(-2px);
+}
+
+/* Alert Styling */
+.user-detail-alert {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 1.25rem !important;
+  margin-bottom: 1.5rem !important;
+  border: 1px solid rgba(99, 102, 241, 0.1) !important;
+  background: var(--surface) !important;
+}
+
+.user-detail-alert .MuiAlert-icon {
+  font-size: 1.5rem !important;
+}
+
+/* Grid Layout */
+.user-detail-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem !important;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .user-detail-container {
+    padding: 1rem;
+  }
+
+  .user-detail-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .user-detail-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .user-detail-avatar {
+    width: 100px !important;
+    height: 100px !important;
+    font-size: 2.5rem !important;
+  }
+
+  .user-detail-name {
+    font-size: 2rem !important;
+  }
+
+  .user-detail-info-card {
+    padding: 1.5rem !important;
+  }
+
+  .user-detail-section-title {
+    font-size: 1rem !important;
+  }
+
+  .user-detail-salary {
+    font-size: 1.25rem !important;
+  }
+
+  .user-detail-back-button {
+    width: 100%;
+  }
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-detail-card {
+  animation: slideIn 0.6s ease-out;
+}
+
+.user-detail-info-card {
+  animation: slideIn 0.6s ease-out;
+  animation-fill-mode: both;
+}
+
+.user-detail-info-card:nth-child(1) { animation-delay: 0.1s; }
+.user-detail-info-card:nth-child(2) { animation-delay: 0.2s; }
+.user-detail-info-card:nth-child(3) { animation-delay: 0.3s; }
+.user-detail-info-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Micro-interactions */
+.user-detail-info-card {
+  cursor: pointer;
+}
+
+.user-detail-info-card:active {
+  transform: scale(0.98);
+}
+
+.user-detail-back-button:active {
+  transform: scale(0.98);
+}
+
+/* Focus States */
+.user-detail-back-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.user-detail-info-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+} 

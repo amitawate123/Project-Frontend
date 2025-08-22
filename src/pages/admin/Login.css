@@ -1,0 +1,144 @@
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-paper {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  transition: transform 0.3s ease-in-out;
+}
+
+.login-paper:hover {
+  transform: translateY(-5px);
+}
+
+.login-title {
+  color: #2c3e50 !important;
+  font-weight: 600 !important;
+  margin-bottom: 2rem !important;
+  text-align: center;
+  position: relative;
+}
+
+.login-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  border-radius: 2px;
+}
+
+.login-form {
+  width: 100%;
+}
+
+.login-input {
+  margin-bottom: 1.5rem !important;
+}
+
+.login-input .MuiOutlinedInput-root {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.login-input .MuiOutlinedInput-root:hover {
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.login-input .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.4);
+}
+
+.otp-container {
+  margin-top: 2rem;
+}
+
+.otp-input {
+  width: 40px !important;
+  margin: 0 4px !important;
+}
+
+.otp-input input {
+  text-align: center;
+  font-size: 1.2rem !important;
+  font-weight: 600;
+}
+
+.login-button {
+  background: linear-gradient(90deg, #3498db, #2ecc71) !important;
+  border-radius: 8px !important;
+  padding: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3) !important;
+}
+
+.login-button:disabled {
+  background: #bdc3c7 !important;
+  transform: none;
+}
+
+.resend-button {
+  color: #3498db !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease !important;
+}
+
+.resend-button:hover {
+  color: #2980b9 !important;
+  text-decoration: underline;
+}
+
+.resend-button:disabled {
+  color: #bdc3c7 !important;
+}
+
+.error-alert {
+  border-radius: 8px !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Animation for OTP inputs */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.otp-container {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .login-paper {
+    padding: 1.5rem !important;
+  }
+  
+  .otp-input {
+    width: 35px !important;
+    margin: 0 2px !important;
+  }
+} 
